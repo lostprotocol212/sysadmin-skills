@@ -1,0 +1,11 @@
+{
+  "name": "sysadmin-skills",
+  "version": "1.0.0",
+  "description": "Curated MIT SKILL.md playbooks for Claude Code, Codex, Cursor, Windsurf & Gemini CLI",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "repository": "github:lostprotocol212/sysadmin-skills"
+}
