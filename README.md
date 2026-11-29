@@ -1,25 +1,39 @@
 # sysadmin-skills
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/lostprotocol212/sysadmin-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/lostprotocol212/sysadmin-skills/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Skills](https://img.shields.io/badge/skills-10%20MIT%20runbooks-emerald.svg)](#included-playbooks)
 
-Drop-in MIT `.agents/skills` / `SKILL.md` operational playbooks and safe CLI installer for **Claude Code, Codex CLI, Gemini CLI, Antigravity, Cursor & Windsurf**.
+Drop-in MIT `.agents/skills` / `SKILL.md` operational playbooks, **multi-agent preset installer** (`claude`, `codex`, `cursor`, `gemini`, `antigravity`, `windsurf`), and **CI frontmatter linter** for systems engineers and coding agents.
+
+![sysadmin-skills preview](assets/demo.svg)
 
 ## Quickstart
 
 ```bash
-# List available production runbooks
+# List all 10 production runbooks
 npx sysadmin-skills list
 
-# Install all 6 playbooks into ./.agents/skills (or pass --target ~/.claude/skills)
-npx sysadmin-skills install --all
+# Install directly into Claude Code, Cursor, Codex, Gemini CLI, or Antigravity
+npx sysadmin-skills install --agent claude --all
+npx sysadmin-skills install ufw-docker-bypass ssh-ephemeral-ca --agent cursor
+
+# Search by topic or validate your custom skills directory in CI
+npx sysadmin-skills search wireguard
+npx sysadmin-skills validate ./skills
 ```
 
-## Included Playbooks
-1. `ufw-docker-bypass`: Prevent published Docker ports from bypassing UFW via `DOCKER-USER` and loopback binds.
-2. `wireguard-mesh`: Build zero-trust private WireGuard database/service meshes with strict UFW ingress.
-3. `systemd-hardening`: Sandboxed systemd unit hardening (`NoNewPrivileges`, `ProtectSystem=strict`, `RestrictNamespaces`).
-4. `minecraft-zgc-tuning`: Container-safe Java 21 Generational ZGC + Aikar flags + `/spark` profiling workflow.
-5. `zero-downtime-migration`: Immutable atomic symlink deploy releases, migration locking, and fast health-check rollbacks.
-6. `postgres-rls-audit`: PostgreSQL Row-Level Security audit queries, index checks, and multi-tenant isolation tests.
+## Included Playbooks (10 Runbooks)
 
-Pairs with 25 free zero-signup infrastructure tools at [serversareup.com/tools](https://serversareup.com/tools) and [serversareup.com/benchmarks](https://serversareup.com/benchmarks).
+| Skill Slug | Scope & Operational Playbook |
+| --- | --- |
+| `ufw-docker-bypass` | Eliminate Docker PREROUTING NAT bypassing `ufw` via `DOCKER-USER` & loopback binds |
+| `docker-compose-hardening` | `cap_drop: ALL`, read-only rootfs, non-root UID, and `no-new-privileges` |
+| `ssh-ephemeral-ca` | Replace static root keys with short-lived Ed25519 certs & pinned `known_hosts` |
+| `caddy-reverse-proxy-tls` | Automatic HTTPS, HSTS, security headers & loopback upstream proxies |
+| `wireguard-mesh` | Encrypted private VM-to-DB meshes without public database ingress |
+| `systemd-hardening` | Drop-in unit sandboxing verified with `systemd-analyze security` |
+| `linux-oom-and-steal-triage` | Separate hypervisor `%st` CPU steal from OOM kills and PSI pressure |
+| `minecraft-zgc-tuning` | Java 21 Generational ZGC flags leaving 20-25% container OS headroom |
+| `zero-downtime-migration` | Atomic symlink release switching, expand/contract migrations & rollback |
+| `postgres-rls-audit` | Audit PostgreSQL RLS policies, `BYPASSRLS` roles & indexed tenant columns |
+
+Pairs with 25 zero-signup infrastructure tools at [serversareup.com/tools](https://serversareup.com/tools) and [serversareup.com/benchmarks](https://serversareup.com/benchmarks).

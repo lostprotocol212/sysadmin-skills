@@ -1,0 +1,15 @@
+name: 'sysadmin-skills Frontmatter Validator'
+description: 'Lint all SKILL.md runbooks under a skills directory cleanly in CI'
+inputs:
+  skills-dir:
+    description: 'Path to skills directory'
+    required: false
+    default: 'skills'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - shell: bash
+      run: node "${{ github.action_path }}/bin/sysadmin-skills.mjs" validate "${{ inputs.skills-dir }}"

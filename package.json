@@ -1,12 +1,29 @@
 {
   "name": "sysadmin-skills",
-  "version": "1.1.0",
-  "description": "Curated MIT SKILL.md operational playbooks & CLI installer for Claude Code, Codex, Cursor, Windsurf, Antigravity & Gemini CLI",
+  "version": "1.2.0",
+  "description": "Curated MIT SKILL.md operational runbooks, agent-preset installer, and CI frontmatter validator for Claude Code, Codex, Cursor & Gemini CLI",
   "type": "module",
   "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
   "bin": {
     "sysadmin-skills": "./bin/sysadmin-skills.mjs"
   },
+  "files": [
+    "bin",
+    "src",
+    "types",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
   "scripts": {
     "test": "node --test"
   },
@@ -19,6 +36,7 @@
     "sysadmin",
     "linux",
     "docker",
+    "caddy",
     "wireguard",
     "postgres",
     "minecraft",
